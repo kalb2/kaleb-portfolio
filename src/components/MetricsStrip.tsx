@@ -12,7 +12,7 @@ export function MetricsStrip() {
         id="metrics-heading"
         className="border-b border-black px-3 py-2 font-mono text-xs uppercase tracking-widest"
       >
-        Connecteam / Enterprise customer success
+        Track record / Connecteam enterprise customer success
       </h2>
       <dl className="grid grid-cols-2 md:grid-cols-4">
         {metrics.map((metric, index) => (

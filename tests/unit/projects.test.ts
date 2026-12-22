@@ -16,8 +16,10 @@ function strings(value: unknown, path = ""): [string, string][] {
 }
 
 describe("projects data", () => {
-  it("has projects", () => {
-    expect(projects.length).toBeGreaterThan(0);
+  it("has projects including The Workbench and Ball Knowledge", () => {
+    expect(projects.length).toBeGreaterThanOrEqual(8);
+    expect(getProject("3d-woodworking")?.title).toBe("The Workbench");
+    expect(getProject("ball-knowledge")?.title).toBe("Ball Knowledge");
   });
 
   it("has unique slugs and numbers", () => {
@@ -72,9 +74,11 @@ describe("projects data", () => {
         if (l.href.startsWith("/")) expect(existsSync(publicFile(l.href)), l.href).toBe(true);
   });
 
-  it("contains no em or en dashes", () => {
+  it("contains no em or en dashes and no personal email", () => {
     const hits = strings(projects).filter(([, s]) => DASH.test(s));
     expect(hits).toEqual([]);
+    const emails = strings(projects).filter(([, s]) => /@gmail|mailto:/i.test(s));
+    expect(emails).toEqual([]);
   });
 
   it("getProject finds projects by slug", () => {

@@ -52,7 +52,7 @@ export const projects: Project[] = [
     number: "001",
     title: "Feature Request Matcher",
     tagline: "Which clients asked for what just shipped.",
-    angle: "Enterprise CSM proof.",
+    angle: "AI workflow proof.",
     links: [
       {
         label: "One-pager PDF",
@@ -60,11 +60,11 @@ export const projects: Project[] = [
       },
     ],
     problem:
-      "Across my 30 enterprise clients, people ask for features constantly during day-to-day calls. Those asks are easy to lose, and when a feature finally ships, it is hard to remember which client asked for it. Meanwhile, multiple release note emails arrive every day.",
+      "Across a 30-client enterprise book, customers ask for features constantly during day-to-day calls. Those asks are easy to lose, and when a feature finally ships, it is hard to remember which account asked for it while multiple release note emails arrive every day.",
     built:
-      "I spotted the gap and built the automation myself, with ChatGPT's help. It logs feature requests from client calls, tallies them in a Google Sheet, and each morning checks release notes against every request on record.",
+      "I spotted the gap and built an automated workflow with ChatGPT. It logs feature requests from call transcripts, tallies them in a Google Sheet, and checks daily release notes against every request on record to draft morning outreach.",
     outcome:
-      "By the next morning after a release, I know which clients to tell. The loop closes, drafts are ready to review and send, and the tally shows which asks come up most across the book.",
+      "By the next morning after a release, the workflow surfaces which customers to contact, prepares review-ready draft emails, and shows which requests come up most often.",
     tools: ["Attention AI API", "ChatGPT", "Google Sheets", "Gmail"],
     pattern: "loop",
     cardImage: {
@@ -73,38 +73,34 @@ export const projects: Project[] = [
     },
     caseStudy: {
       pitch:
-        "I turned everyday client calls and daily release notes into an automated loop that tells me each morning which clients asked for what just shipped, with an email ready to send.",
+        "I turned everyday call notes and daily release updates into an automated loop that surfaces which accounts asked for what just shipped, with a draft email ready to review.",
       context:
-        "Kaleb Jensen, Enterprise Customer Success Manager at Connecteam. $2.15M enterprise portfolio across 30 clients.",
+        "Workflow architecture designed while managing a $2.15M enterprise portfolio across 30 clients. All visuals and demos use fictional data.",
       situation:
-        'Across my 30 enterprise clients, people ask for features constantly during day-to-day calls. Those asks are easy to lose, and when a feature finally ships, it is hard to remember which client asked for it. Meanwhile, multiple release note emails arrive every day. Without a system, the moment to go back and say "you asked, we delivered" slips by. My task: make sure no request gets lost and every client hears back when their feature ships.',
+        'Across a large enterprise book, people ask for features constantly during day-to-day calls. Those asks are easy to lose, and when a feature finally ships, it is hard to remember which account asked for it. Meanwhile, multiple release note emails arrive every day. Without a system, the moment to go back and say "you asked, we delivered" slips by. My task: build a repeatable workflow so no request gets lost and customers hear back when their feature ships.',
       action:
-        "I spotted the gap and built the automation myself, with ChatGPT's help. It captures feature requests straight from my client calls, logs and tallies them by client in a Google Sheet, and each morning checks the latest release notes against every request on record. It tells me which clients asked for a feature that just shipped and drafts a short email so I can let them know.",
+        "I spotted the gap and built the automation with ChatGPT. It extracts feature requests from call transcripts, logs and tallies them in a Google Sheet, and each morning checks the latest release notes against every request on record. It recommends which accounts to notify and drafts a short email for human review before sending.",
       steps: [
         {
           title: "Capture from calls",
-          body: "The Attention AI API pulls my day-to-day client calls and extracts the feature requests mentioned in them.",
+          body: "The Attention AI API pulls day-to-day call transcripts and extracts the feature requests mentioned in them.",
         },
         {
           title: "Log in one place",
-          body: "Each request goes into a Google Sheet organized by client, who asked for it, and what the feature is.",
+          body: "Every request lands in a Google Sheet with columns for account, requester, feature, request type, and status, creating a clean tally of demand.",
         },
         {
-          title: "Match and tally",
-          body: "New requests are checked against existing ones and matched up, keeping a running tally of how often each type of feature is requested.",
-        },
-        {
-          title: "Morning release check",
-          body: "Gmail is connected to ChatGPT through a scheduled action. Every morning it reviews the release note emails from the last 24 hours against all-time feature requests.",
+          title: "Check daily releases",
+          body: "A scheduled ChatGPT action reads incoming release note emails each morning and compares them against the request log.",
         },
         {
           title: "Recommend and draft",
-          body: 'It recommends which clients asked for features that are now released and drafts a basic email explaining the release, so I know who to contact and can send a quick "the feature you asked for is live" note.',
+          body: 'It recommends which accounts asked for features that are now released and drafts a short email explaining the release, ready for review before sending.',
         },
       ],
       results: [
-        "By the next morning after a release, I know exactly which clients to tell.",
-        "Closes the loop with clients who took the time to ask for something.",
+        "By the next morning after a release, it is clear which accounts to tell.",
+        "Closes the loop with customers who took the time to ask for something.",
         "Scales proactive, personal outreach across a large enterprise book.",
         "Draft outreach is ready to review and send, not written from scratch.",
         "The request tally shows which asks come up most across accounts.",
@@ -131,11 +127,11 @@ export const projects: Project[] = [
           mark: "gmail",
         },
       ],
-      next: "Harden the request matching and reduce the manual steps before sending.",
+      next: "Harden the request matching and adapt the same human-in-the-loop pattern for local business intake and follow-up workflows.",
       screenshots: [
         {
           src: "/case-studies/feature-request-matcher/google-sheet-columns.webp",
-          alt: "Mockup of a Google Sheet with columns for client, who asked, feature, request type, and status. Names are redacted.",
+          alt: "Mockup of a Google Sheet with columns for client, who asked, feature, request type, and status. Names are fictional.",
           label:
             "Mock: Google Sheet columns (client / who asked / feature)",
         },
@@ -146,8 +142,8 @@ export const projects: Project[] = [
         },
         {
           src: "/case-studies/feature-request-matcher/draft-email.webp",
-          alt: "Mockup of a draft email saying the requested feature is live. The client name and address are blurred.",
-          label: "Mock: Sample draft email (blurred client names)",
+          alt: "Mockup of a draft email saying the requested feature is live. Fictional client details are blurred.",
+          label: "Mock: Sample draft email (fictional client names)",
         },
       ],
       demo: {
@@ -158,7 +154,7 @@ export const projects: Project[] = [
         label:
           "Walkthrough of the Feature Request Matcher: request log, morning release match, and drafted client email",
         caption:
-          "Mock-up recreation with fictional data and an AI voiceover. The real tool ran on proprietary client data.",
+          "Mock-up recreation with fictional data and an AI voiceover. Built as a reusable workflow pattern with no proprietary client data shown.",
       },
       download: {
         label: "One-pager PDF",
@@ -186,10 +182,10 @@ export const projects: Project[] = [
     problem:
       "Customer Success work was slowed by the same manual jobs: pulling dashboards, turning form submissions into PDFs, issuing certificates, and poking the API by hand. Friction lived in the process, not in the product.",
     built:
-      "A set of internal tools under the connecteam-* repos: a dashboard builder, a PDF generator that turns form submissions into shareable files, a certificate generator with chat delivery, and an API helper so CS can move data without waiting on a ticket.",
+      "Four focused utilities: a dashboard builder, a PDF generator for form exports, a certificate generator, and an API helper that sped up custom integrations and data migrations.",
     outcome:
-      "CS spends less time assembling dashboards, PDFs, and certificates and more time with customers. Internal tooling and process frameworks cut data-migration delivery time by 15%. The shortcuts exist because the person who felt the friction built them.",
-    tools: ["Next.js", "Connecteam API", "Vercel", "PDFs"],
+      "Less repetitive busywork for CS and customers, 15% faster data-migration delivery, and reusable tools that anyone on the team could run.",
+    tools: ["TypeScript", "Next.js", "REST APIs", "PDF Generation"],
     pattern: "grid",
     cardImage: {
       src: "/projects/cards/connecteam-internal-tools.webp",
@@ -208,7 +204,7 @@ export const projects: Project[] = [
     built:
       "Custom object pipelines, automations that moved work without extra clicks, health scoring so risk showed up early, and onboarding websites clients could actually use.",
     outcome:
-      "A cleaner view of the book, faster onboarding, and a HubSpot system that matches how CS actually works.",
+      "A cleaner view of the $2M ARR book, +300% mid-market onboarding reach via monthly webinars, and a HubSpot system that matched how CS actually works.",
     tools: ["HubSpot", "Custom objects", "Automation", "Onboarding sites"],
     pattern: "bars",
     cardImage: {
@@ -219,28 +215,48 @@ export const projects: Project[] = [
   {
     slug: "3d-woodworking",
     number: "004",
-    title: "3D Woodworking",
-    tagline: "A shop project planned in three dimensions.",
-    angle: "Craft and software in the same vice.",
+    title: "The Workbench",
+    tagline: "Native iOS 3D woodworking planner built in SwiftUI.",
+    angle: "Craft and native iOS in the same vice.",
     links: [
       { label: "GitHub", href: "https://github.com/kalb2/3d-woodworking" },
     ],
     problem:
-      "Woodworking plans are usually 2D. That is fine until you need to see joinery, scale, and how a piece sits in a room before you cut.",
+      "Woodworking plans usually live on flat 2D sketches. That is fine until you need to inspect proportions, clearances, joinery, and dimensions in three dimensions before making the first cut.",
     built:
-      "A 3D woodworking app for visualizing and planning builds. The same instinct as CS tooling: make the next step obvious before you commit.",
+      "A native SwiftUI and 3D woodworking project planner for iOS. Place slabs and legs, adjust floor height and exact dimensions, move and rotate parts in 3D, and visualize builds before touching lumber.",
     outcome:
-      "A shipped side project that treats the shop like a product surface. Repo: github.com/kalb2/3d-woodworking.",
-    tools: ["TypeScript", "React", "3D"],
+      "An active iOS builder app that treats the woodshop like a real product surface, pairing native touch controls with 3D spatial planning.",
+    tools: ["SwiftUI", "iOS", "3D", "TypeScript"],
     pattern: "rings",
     cardImage: {
       src: "/projects/cards/3d-woodworking.webp",
-      alt: "Screenshot of the 3D woodworking app showing a wooden table model in the 3D editor",
+      alt: "Screenshot of The Workbench iOS 3D woodworking app showing a beveled wooden table slab with move, resize, rotate, and floor height controls",
+    },
+  },
+  {
+    slug: "ball-knowledge",
+    number: "005",
+    title: "Ball Knowledge",
+    tagline: "Sports trivia games played directly inside iMessage group chats.",
+    angle: "Native iOS & iMessage game.",
+    links: [{ label: "GitHub", href: "https://github.com/kalb2" }],
+    problem:
+      "Sports group chats debate stats and history all week, yet trivia apps force everyone to download a separate app, create accounts, and leave the thread where the banter actually happens.",
+    built:
+      "An iOS and iMessage sports trivia game built for group chats. Drop a round straight into Messages, pick answers inside the thread, and track live standings with friends without switching apps.",
+    outcome:
+      "Fast, social sports trivia designed around where friends already talk sports: inside the group chat.",
+    tools: ["SwiftUI", "iMessage", "iOS", "Game Design"],
+    pattern: "grid",
+    cardImage: {
+      src: "/projects/cards/ball-knowledge.webp",
+      alt: "Mockup of Ball Knowledge inside an iMessage group chat showing a sports trivia question card, four answer choices, and a live group scoreboard",
     },
   },
   {
     slug: "nfl-missed-kick-bot",
-    number: "005",
+    number: "006",
     title: "NFL Missed Kick Bot",
     tagline: "Tweets every missed FG and PAT from ESPN play-by-play.",
     angle: "A small product that runs on Sundays.",
@@ -253,7 +269,7 @@ export const projects: Project[] = [
     problem:
       "Missed field goals and extra points vanish into the play-by-play. There was no clean, automatic alert when a kicker missed.",
     built:
-      "A TypeScript bot that polls ESPN’s public NFL APIs, detects missed FGs and PATs, and tweets kicker, distance, result, clock, score, and season tallies. GitHub Actions runs it on game days.",
+      "A TypeScript bot that polls ESPN's public NFL APIs, detects missed FGs and PATs, and posts kicker, distance, result, clock, score, and season tallies. GitHub Actions runs it on game days.",
     outcome:
       "A live side project that ships without babysitting. Repo: github.com/kalb2/nfl-missed-kick-bot.",
     tools: ["TypeScript", "ESPN API", "GitHub Actions", "X API"],
@@ -265,18 +281,18 @@ export const projects: Project[] = [
   },
   {
     slug: "north-shore-current",
-    number: "006",
+    number: "007",
     title: "The North Shore Current",
     tagline: "A 5-minute local briefing, treated like a product.",
-    angle: "Community information, shipped.",
+    angle: "Utah County community briefing.",
     links: [],
     problem:
       "Local coverage around Saratoga Springs, Lehi, and Eagle Mountain is fragmented. Neighbors still want a simple current: what happened, what is coming, and what is worth knowing.",
     built:
-      "A real local briefing for that area, on a repeatable cadence. Editorial judgment plus the same systems thinking used on CS tools: a defined audience, a list, and a short format people will actually open.",
+      "A local briefing for northern Utah County on a repeatable cadence. Editorial judgment plus the same systems thinking used on CS tools: a defined audience, a list, and a short format people actually open.",
     outcome:
       "Neighbors in Saratoga Springs, Lehi, and Eagle Mountain get a short briefing they can count on. The work is a product with a cadence, not a one-off demo.",
-    tools: ["Newsletter", "Editorial", "Audience"],
+    tools: ["Newsletter", "Editorial", "Utah County"],
     pattern: "columns",
     cardImage: {
       src: "/projects/cards/north-shore-current.webp",
@@ -285,18 +301,18 @@ export const projects: Project[] = [
   },
   {
     slug: "this-site",
-    number: "007",
+    number: "008",
     title: "This Site",
-    tagline: "Circular Design inspired system, rebuilt clean.",
-    angle: "The portfolio, without the playground.",
+    tagline: "Circular Design inspired system, built for CSM, AI consulting, and shipped apps.",
+    angle: "The portfolio, kept current.",
     links: [{ label: "GitHub", href: "https://github.com/kalb2" }],
     problem:
-      "The old kalebjensen.com wore a Nike Circular Design skin over a React-hook playground. Styled-components, demo pages, and career copy about switching to front-end no longer matched the work.",
+      "A static resume rarely shows how an Enterprise CSM thinks about systems, local AI workflows, and shipping real software.",
     built:
-      "A clean Next.js App Router + TypeScript + Tailwind rebuild. Same visual language (bordered grid, lined headlines, card handles, section breaks) with CSM-focused content and no interactive hook demos.",
+      "A clean Next.js App Router + TypeScript + Tailwind site built on a Nike Circular Design inspired grid (bordered cells, lined headlines, card handles, section breaks, and automated Playwright + Vitest checks).",
     outcome:
-      "A site that represents Enterprise CSM work and the tools that ship around it.",
-    tools: ["Next.js", "TypeScript", "Tailwind"],
+      "One fast home for Enterprise CSM experience at CoderPad, Utah County local AI consulting, and shipped iOS and web builds.",
+    tools: ["Next.js", "TypeScript", "Tailwind", "Playwright"],
     pattern: "steps",
     cardImage: {
       src: "/projects/cards/this-site.webp",

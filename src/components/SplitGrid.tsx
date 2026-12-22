@@ -61,16 +61,16 @@ export function SplitGrid({
       <div className="columns-1 gap-8 p-5 md:columns-2 md:border-r md:p-8">
         {children}
       </div>
-      <div className="flex divide-x divide-black border-t border-black md:border-r">
-        {links.map((link) => (
+      <div className="grid grid-cols-2 border-t border-black sm:flex sm:divide-x sm:divide-black md:border-r">
+        {links.map((link, index) => (
           <a
             key={link.href}
             href={link.href}
             target={link.external ? "_blank" : undefined}
             rel={link.external ? "noreferrer" : undefined}
-            className="flex min-h-10 flex-1 items-center justify-center py-3 uppercase after:ml-2 after:text-2xl after:content-['↗'] hover:bg-black hover:text-white sm:after:text-4xl"
+            className={`flex min-h-12 items-center justify-center border-black px-2 py-3 text-center uppercase after:ml-1.5 after:text-xl after:content-['↗'] hover:bg-black hover:text-white sm:flex-1 sm:border-b-0 sm:border-r-0 sm:after:ml-2 sm:after:text-3xl ${index % 2 === 0 ? "border-r" : ""} ${index < links.length - (links.length % 2 === 0 ? 2 : 1) ? "border-b" : ""}`}
           >
-            <span className="text-[1.35rem] leading-none md:text-2xl">
+            <span className="text-base leading-tight sm:text-xl md:text-2xl">
               {link.label}
             </span>
             {link.external ? (
