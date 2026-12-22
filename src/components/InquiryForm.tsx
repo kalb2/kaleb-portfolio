@@ -4,7 +4,7 @@ import { useId, useRef, useState, type FormEvent } from "react";
 import { site } from "@/data/site";
 import { buildInquiryPayload, formspreeEndpoint, inquiryTypes, type InquiryType } from "@/lib/inquiry";
 
-const linkedin = "https://www.linkedin.com/in/kalebjensen";
+const linkedin = site.linkedin;
 type InquiryFormProps = { defaultType?: InquiryType };
 const inputClass = "mt-2 block w-full rounded-none border border-black bg-white p-3 text-base font-normal normal-case tracking-normal";
 const labelClass = "block font-mono text-xs uppercase tracking-widest";
@@ -23,7 +23,15 @@ export function InquiryForm({ defaultType = "Job opportunity" }: InquiryFormProp
   const noteId = `${id}-note`;
 
   if (!endpoint) {
-    return <p className="leading-relaxed">To discuss a role or side project, <a href={linkedin} className="underline underline-offset-4">connect with me on LinkedIn</a>.</p>;
+    return (
+      <p className="leading-relaxed">
+        To discuss Utah County AI consulting, a workflow build, or an enterprise CS conversation,{" "}
+        <a href={linkedin} className="underline underline-offset-4">
+          connect with me on LinkedIn
+        </a>
+        .
+      </p>
+    );
   }
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
@@ -93,8 +101,9 @@ export function InquiryForm({ defaultType = "Job opportunity" }: InquiryFormProp
       className="space-y-6"
     >
       <p id={noteId} className="text-sm leading-relaxed">
-        Your inquiry is delivered securely through Formspree. Use this form for
-        hiring conversations or a focused side project. Please avoid sharing sensitive information.
+        Your inquiry is delivered securely through Formspree without exposing email addresses.
+        Use this form for Utah County AI consulting, workflow builds, or enterprise CS conversations.
+        Please avoid sharing sensitive information.
       </p>
       <fieldset disabled={sending} className="space-y-6">
         <legend className="sr-only">Inquiry details</legend>

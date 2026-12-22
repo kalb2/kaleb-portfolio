@@ -1,4 +1,9 @@
-export const inquiryTypes = ["Job opportunity", "Side project", "Other"] as const;
+export const inquiryTypes = [
+  "Local AI consulting",
+  "Side project",
+  "Job opportunity",
+  "Other",
+] as const;
 export type InquiryType = (typeof inquiryTypes)[number];
 export type Inquiry = { name: string; email: string; type: InquiryType; message: string };
 

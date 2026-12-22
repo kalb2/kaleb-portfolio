@@ -23,16 +23,16 @@ export const careerCaseStudies: CareerCaseStudy[] = [
     number: "001",
     company: "Connecteam",
     role: "Enterprise Customer Success Manager",
-    dates: "11/2025 to present",
+    dates: "11/2025 to 12/2026",
     headline: "Retention, expansion, and adoption across a $2.15M enterprise book",
     summary:
-      "Own a $2.15M enterprise portfolio across 30 clients. Drive renewals, expansion, and platform adoption, and build the internal tools that remove delivery friction.",
+      "Owned a $2.15M enterprise portfolio across 30 clients. Drove renewals, expansion, and platform adoption, and built internal tools that removed delivery friction.",
     situation:
       "An enterprise book of 30 clients needed steady retention and expansion, plus faster delivery when accounts depended on custom integrations and data migrations. Feature asks from day-to-day calls were easy to lose against a stream of release notes.",
     task:
-      "Own renewals, expansion, and adoption across the portfolio. Turn recurring friction into process and tools the CS team can reuse, without inventing work that lives only in a spreadsheet.",
+      "Own renewals, expansion, and adoption across the portfolio. Turn recurring friction into process and tools the CS team could reuse, without inventing work that lived only in a spreadsheet.",
     action:
-      "Drove platform adoption with custom API integrations. Built internal tooling and process frameworks that sped up data-migration delivery. Captured feature requests from client calls and matched them to morning release notes so clients heard back when their ask shipped. See the Connecteam Internal Tools and Feature Request Matcher project pages for the builds.",
+      "Drove platform adoption with custom API integrations. Built internal tooling and process frameworks that sped up data-migration delivery. Designed a reusable feature-request matching workflow that ties call notes to morning release updates so customers hear back when their ask ships. See the Connecteam Internal Tools and Feature Request Matcher project pages for the builds.",
     results: [
       "$2.15M enterprise portfolio across 30 clients",
       "105% net revenue retention (NRR)",
@@ -82,22 +82,24 @@ export const careerCaseStudies: CareerCaseStudy[] = [
     slug: "gresham-myers-account-management",
     number: "003",
     company: "Gresham & Myers",
-    role: "Account Manager / Customer Success Manager",
-    dates: "06/2020 to 10/2023",
-    headline: "New ARR and renewals through a quarterly business review rhythm",
+    role: "Account Manager",
+    dates: "Prior role",
+    headline: "Grew $50K+ new ARR with a 90%+ renewal rate through structured QBRs",
     summary:
-      "Grew $50K+ in new ARR and held a 90%+ renewal rate by running a repeatable quarterly business review process.",
+      "Built a commercial account management habit grounded in quarterly business reviews, clear renewal cadences, and expansion conversations.",
     situation:
-      "Accounts needed a predictable way to review value, surface risk, and find expansion before renewal, instead of ad hoc check-ins that drifted.",
+      "Accounts needed a repeatable rhythm that tied day-to-day delivery back to measurable outcomes before renewal dates arrived.",
     task:
-      "Grow new ARR while protecting renewals. Install a review rhythm customers and the internal team could count on each quarter.",
+      "Protect renewals and uncover expansion opportunities across the book without waiting until the last month of a contract.",
     action:
-      "Built and ran a quarterly business review process. Used each QBR to confirm outcomes, flag risk early, and identify where new work belonged, then carried those actions into the next quarter.",
+      "Ran structured quarterly business reviews that aligned stakeholders on progress, surfaced upcoming needs, and kept renewal conversations grounded in delivered value.",
     results: [
-      "$50K+ new ARR",
-      "90%+ renewal rate via a quarterly business review process",
+      "$50K+ new ARR generated",
+      "90%+ renewal rate maintained through quarterly business reviews",
     ],
-    relatedProjects: [{ href: "/experience", label: "Experience overview" }],
+    relatedProjects: [
+      { href: "/projects/hubspot-mdf", label: "HubSpot / MDF" },
+    ],
   },
 ];
 

@@ -2,7 +2,7 @@ import { expect, test } from "@playwright/test";
 
 test("homepage metrics use approved Connecteam figures and responsive cells", async ({ page, isMobile }) => {
   await page.goto("/");
-  const strip = page.getByRole("region", { name: "Connecteam / Enterprise customer success" });
+  const strip = page.getByRole("region", { name: "Track record / Connecteam enterprise customer success" });
   await expect(strip).toBeVisible();
   for (const value of ["$2.15M", "105%", "96%", "99%"]) {
     await expect(strip.getByRole("definition").filter({ hasText: value })).toBeVisible();
@@ -23,13 +23,27 @@ test("homepage metrics use approved Connecteam figures and responsive cells", as
   }
 });
 
-test("Person schema describes enterprise customer success and real profile links", async ({ page }) => {
+test("ProfilePage and Person schema describe CoderPad, local AI consulting, and real profile links", async ({ page }) => {
   await page.goto("/");
-  const person = JSON.parse(await page.locator('script[type="application/ld+json"]').innerText());
+  const schema = JSON.parse(await page.locator('script[type="application/ld+json"]').innerText());
+  expect(schema["@type"]).toBe("ProfilePage");
+  const person = schema.mainEntity;
+  expect(person["@type"]).toBe("Person");
   expect(person).not.toHaveProperty("email");
   expect(person.jobTitle).toBe("Enterprise Customer Success Manager");
-  expect(person.sameAs).toContain("https://www.linkedin.com/in/kalebjensen");
-  expect(person.knowsAbout).toEqual(expect.arrayContaining(["Strategic CSM", "HubSpot", "Customer onboarding", "CS operations", "AI workflows"]));
+  expect(person.worksFor.name).toBe("CoderPad");
+  expect(person.sameAs).toContain("https://www.linkedin.com/in/kalebjensen/");
+  expect(person.sameAs).toContain("https://github.com/kalb2");
+  expect(person.knowsAbout).toEqual(
+    expect.arrayContaining(["Strategic CSM", "HubSpot", "Customer onboarding", "CS operations", "AI workflows", "Local AI consulting"]),
+  );
+});
+
+test("homepage features Utah County Local AI Consulting callout linking to /hire", async ({ page }) => {
+  await page.goto("/");
+  const consulting = page.getByRole("region", { name: "Utah County Local AI Consulting" });
+  await expect(consulting).toBeVisible();
+  await expect(consulting.locator('a[href="/hire"]')).toBeVisible();
 });
 
 test("Hire Me offerings link to real project evidence", async ({ page }) => {
@@ -40,6 +54,7 @@ test("Hire Me offerings link to real project evidence", async ({ page }) => {
   for (const href of ["hubspot-mdf", "connecteam-internal-tools", "feature-request-matcher"]) {
     expect(await offerings.locator(`a[href="/projects/${href}"]`).count()).toBeGreaterThan(0);
   }
+  await expect(page.getByRole("region", { name: "Consulting process" })).toBeVisible();
 });
 
 for (const path of ["/contact", "/hire"]) {
@@ -48,10 +63,18 @@ for (const path of ["/contact", "/hire"]) {
     await expect(page.getByRole("form", { name: "Send an inquiry" })).toHaveCount(0);
     const fallback = page.getByRole("link", { name: "connect with me on LinkedIn", exact: true });
     await expect(fallback).toBeVisible();
-    await expect(fallback).toHaveAttribute("href", "https://www.linkedin.com/in/kalebjensen");
+    await expect(fallback).toHaveAttribute("href", "https://www.linkedin.com/in/kalebjensen/");
     await expect(page.getByRole("link", { name: "Book a call" })).toHaveCount(0);
   });
 }
+
+test("Experience page shows CoderPad at the top of the career timeline", async ({ page }) => {
+  await page.goto("/experience");
+  const timeline = page.getByRole("region", { name: "Career timeline" });
+  await expect(timeline).toBeVisible();
+  await expect(timeline.locator("h2").first()).toHaveText("CoderPad");
+  await expect(timeline).toContainText("Dec 2026 - Present");
+});
 
 test("Case Studies index links to STAR pages and related projects", async ({ page }) => {
   await page.goto("/case-studies");

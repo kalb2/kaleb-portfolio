@@ -42,7 +42,7 @@ for (const path of ["/contact", "/hire"]) {
       await page.goto(path);
       expect(await page.content()).not.toMatch(/\u0040gmail|\u006dailto:/i);
       const form = page.getByRole("form", { name: "Send an inquiry" });
-      await expect(form.getByLabel("Inquiry type")).toHaveValue(path === "/hire" ? "Side project" : "Job opportunity");
+      await expect(form.getByLabel("Inquiry type")).toHaveValue(path === "/hire" ? "Local AI consulting" : "Job opportunity");
       await expect(form.locator('[name="_gotcha"]')).toBeHidden();
       await fillInquiry(form);
       await form.getByRole("button", { name: "Send inquiry" }).click();
